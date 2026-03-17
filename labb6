@@ -1,0 +1,146 @@
+import java.util.Scanner;
+
+class Matrix {
+
+    private int[][] data;
+    private int rows;
+    private int cols;
+
+    public Matrix(int rows, int cols) {
+        this.rows = rows;
+        this.cols = cols;
+        data = new int[rows][cols];
+    }
+
+    public void input(Scanner sc) {
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                data[i][j] = sc.nextInt();
+            }
+        }
+    }
+
+    public void print() {
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                System.out.print(data[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public boolean sameSize(Matrix m) {
+        return rows == m.rows && cols == m.cols;
+    }
+
+    public boolean canMultiply(Matrix m) {
+        return cols == m.rows;
+    }
+
+    public Matrix add(Matrix m) {
+        Matrix result = new Matrix(rows, cols);
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                result.data[i][j] = data[i][j] + m.data[i][j];
+            }
+        }
+        return result;
+    }
+
+    public Matrix subtract(Matrix m) {
+        Matrix result = new Matrix(rows, cols);
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                result.data[i][j] = data[i][j] - m.data[i][j];
+            }
+        }
+        return result;
+    }
+
+    public Matrix multiply(Matrix m) {
+        Matrix result = new Matrix(rows, m.cols);
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < m.cols; j++) {
+                for(int k = 0; k < cols; k++) {
+                    result.data[i][j] += data[i][k] * m.data[k][j];
+                }
+            }
+        }
+        return result;
+    }
+
+    public Matrix transpose() {
+        Matrix result = new Matrix(cols, rows);
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                result.data[j][i] = data[i][j];
+            }
+        }
+        return result;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Ehnii matrixiin mur bagana:");
+        int r1 = sc.nextInt();
+        int c1 = sc.nextInt();
+
+        Matrix m1 = new Matrix(r1, c1);
+        System.out.println("Ehnii matrixiin elementuud:");
+        m1.input(sc);
+
+        System.out.println("Hoyr dahi matrixiin mur bagana:");
+        int r2 = sc.nextInt();
+        int c2 = sc.nextInt();
+
+        Matrix m2 = new Matrix(r2, c2);
+        System.out.println("Hoyr dahi matrixiin elementuud:");
+        m2.input(sc);
+
+        System.out.println("Uildel songono uu:");
+        System.out.println("1 - Nemeh");
+        System.out.println("2 - Hasah");
+        System.out.println("3 - Urjih");
+        System.out.println("4 - Transpose (ehnii matrix)");
+
+        int choice = sc.nextInt();
+
+        if(choice == 1) {
+            if(m1.sameSize(m2)) {
+                Matrix res = m1.add(m2);
+                res.print();
+            } else {
+                System.out.println("Matrix hemjee ijil baih yostoi.");
+            }
+        }
+
+        else if(choice == 2) {
+            if(m1.sameSize(m2)) {
+                Matrix res = m1.subtract(m2);
+                res.print();
+            } else {
+                System.out.println("Matrix hemjee ijil baih yostoi.");
+            }
+        }
+
+        else if(choice == 3) {
+            if(m1.canMultiply(m2)) {
+                Matrix res = m1.multiply(m2);
+                res.print();
+            } else {
+                System.out.println("Urjih bolomjgui hemjee.");
+            }
+        }
+
+        else if(choice == 4) {
+            Matrix res = m1.transpose();
+            res.print();
+        }
+
+        sc.close();
+    }
+}
